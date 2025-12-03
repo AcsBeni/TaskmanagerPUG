@@ -1,31 +1,33 @@
-<%- include('header') %>
-<%- include('message') %>
-<h3 class="text-center">Feladat felvétele</h3>
-<div class="col-lg-6 offset-lg-3 offset-xl-4">
-    <form action="/tasks/new" method="POST">
-        <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="nev" name="title" value="<%= session.body ? session.body.title : '' %>"  placeholder="">
-            <label for="nev">Feladat megnevezése <em>*</em></label>
-        </div>
-        <div class="form-floating mb-3">
-            <textarea class="form-control textarea" id="desc" name="description"><%= session.body ? session.body.description : '' %></textarea>
-            <label for="desc">Rövid leírás</label>
-        </div>
-        <div class="form-floating mb-3">
-            <input type="date" class="form-control" id="start" name="start" value="<%= session.body ? session.body.start : '' %>" placeholder="">
-            <label for="start">feladat kezdete <em>*</em></label>
-        </div>
-        <div class="form-floating mb-3">
-            <input type="date" class="form-control" id="end" name="end" value="<%= session.body ? session.body.end : '' %>" placeholder="">
-            <label for="end">feladat vége <em>*</em></label>
-        </div>
-        <span>
-            <a href="/tasks" class="btn btn-secondary">Vissza</a>
-            <input type="submit" value="Felvesz" name="Updatebutton" class="btn btn-primary">
-            
-        </span>
-    </form>
-</div>
-  
- 
-<%- include('footer') %>
+
+include header.pug
+include message.pug
+
+h3.text-center Feladat felvétele
+
+.col-lg-6.offset-lg-3.offset-xl-4
+    form(action="/tasks/new" method="POST")
+
+        .form-floating.mb-3
+            input( type="text" class="form-control" id="nev" name="title" value= data.title  placeholder="")
+            label( for="nev") title
+        
+        .form-floating.mb-3
+            textarea.form-control.textarea( id="desc" name="description") #{data.description}
+            label( for="desc") Rövid leírás
+        
+        .form-floating.mb-3
+            input.form-control( type="date" id="start" name="start" value=data.start placeholder="")
+            label( for="start") feladat kezdete <em>*</em>
+        
+        .form-floating.mb-3
+            input.form-control( type="date" id="end" name="end" value=data.end placeholder="")
+            label( for="end") feladat vége <em>*</em>
+        
+        span
+            a.btn.btn-secondary(href="/tasks") Vissza
+            input.btn.btn-primary( type="submit" value="Felvesz" name="Updatebutton" class="btn btn-primary")
+
+    
+    
+
+include footer.pug
