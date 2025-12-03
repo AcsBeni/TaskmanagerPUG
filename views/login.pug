@@ -1,0 +1,28 @@
+include header.pug
+include message.pug
+  .col-lg-6.offset-lg-3.offset-xl-4
+    h1 Belépes
+    
+form(action="/users/login" method="POST")
+  .form-floating.mb-3
+    input.form-control(
+      type="email"
+      id="floatingInput"
+      name="email"
+      placeholder="name@example.com"
+      value= session.body ? session.body.email : ''
+    )
+    label(for="floatingInput") Email cím
+
+  .form-floating
+    input.form-control(
+      type="password"
+      id="floatingPassword"
+      name="password"
+      placeholder="Password"
+    )
+    label(for="floatingPassword") jelszó
+
+  input.btn.btn-primary.mt-3.mb-3(type="submit" value="Belépés")
+
+include footer.pug

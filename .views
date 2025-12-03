@@ -1,0 +1,12 @@
+CREATE OR REPLACE VIEW statistics AS
+SELECT 
+    userid as uid,
+	(SELECT COUNT(*) FROM tasks WHERE status =1 AND userid = tasks.userid) AS openTasks,
+    (SELECT COUNT(*) FROM tasks WHERE status =0 AND userid = tasks.userid) AS closedTasks,
+    (SELECT COUNT(*) FROM tasks WHERE userid = tasks.userid) AS totalTasks,
+    (SELECT MIN(DATEDIFF(end, start)) FROM tasks WHERE userid = tasks.userid)AS minTaskLenght,
+    (SELECT MAX(DATEDIFF(end, start)) FROM tasks WHERE userid = tasks.userid)AS maxTaskLenght,
+    (SELECT AVG(DATEDIFF(end, start)) FROM tasks WHERE userid = tasks.userid) AS avgTaskLenght
+FROM tasks
+GROUP BY userid
+	

@@ -1,0 +1,28 @@
+include header.pug
+include message.pug
+
+h3 Feladat törlése
+p Biztosan törlöd a kiválasztott Feladatot?
+form(action=`/tasks/delete/${id}` method="POST")
+    
+  .form-floating.mb-3
+    input( type="text" class="form-control" disabled id="nev" name="title" value= data.title  placeholder="")
+    label( for="nev") title
+  
+  .form-floating.mb-3
+    textarea.form-control.textarea(disabled id="desc" name="description") #{data.description}
+    label( for="desc") Rövid leírás
+ 
+  .form-floating.mb-3
+    input.form-control( type="date" disabled id="start" name="start" value=data.start placeholder="")
+    label( for="start") feladat kezdete <em>*</em>
+  
+  .form-floating.mb-3
+    input.form-control( type="date" disabled id="end" name="end" value=data.end placeholder="")
+    label( for="end") feladat vége <em>*</em>
+  
+  span
+      a.btn.btn-secondary(href="/tasks") Vissza
+      input.btn.btn-danger( type="submit" value="Delete" name="" )
+
+include footer.pug

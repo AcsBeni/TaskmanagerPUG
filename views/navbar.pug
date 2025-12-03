@@ -1,0 +1,39 @@
+nav.navbar.navbar-expand-lg.bg-body-tertiary
+  .container-fluid
+
+    a.navbar-brand(href="#")
+      != session.user ? session.user.name : 'Menü'
+
+    button.navbar-toggler(
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    )
+      span.navbar-toggler-icon
+
+    .collapse.navbar-collapse#navbarNav
+      ul.navbar-nav
+
+        li.nav-item
+          a.nav-link.active(aria-current="page" href="/") Home
+
+        // Only show when NOT logged in
+        if !session.user
+          li.nav-item
+            a.nav-link(href="/users/login") Belépés
+          li.nav-item
+            a.nav-link(href="/users/registration") Regisztráció
+
+        // Only show when logged in
+        if session.user
+          li.nav-item
+            a.nav-link(href="/tasks") Feladatok
+          li.nav-item
+            a.nav-link(href="/tasks/calendar") Naptár
+          li.nav-item
+            a.nav-link(href="/tasks/statistics") Statisztika
+          li.nav-item
+            a.nav-link(href="/users/logout") Kilépés

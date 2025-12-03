@@ -1,0 +1,49 @@
+include header.pug
+include message.pug
+
+h1 Regisztráció
+
+.col-lg-6.offset-lg-3.offset-xl-4
+  form(action="/users/registration" method="POST")
+
+    .form-floating.mb-3
+      input.form-control(
+        type="text"
+        id="nev"
+        name="name"
+        placeholder="Kiss Péter"
+        value= session.body ? session.body.name : ''
+      )
+      label(for="nev") Név
+
+    .form-floating.mb-3
+      input.form-control(
+        type="email"
+        id="email"
+        name="email"
+        placeholder="name@example.com"
+        value= session.body ? session.body.email : ''
+      )
+      label(for="email") Email cím
+
+    .form-floating.mb-3
+      input.form-control(
+        type="password"
+        id="Password"
+        name="password"
+        placeholder="Password"
+      )
+      label(for="Password") jelszó
+
+    .form-floating.mb-3
+      input.form-control(
+        type="password"
+        id="confPassword"
+        name="confpassword"
+        placeholder="Password"
+      )
+      label(for="confPassword") jelszó megerősítése
+
+    input.btn.btn-primary.mb-3(type="submit" value="Belépés")
+
+include footer.pug
